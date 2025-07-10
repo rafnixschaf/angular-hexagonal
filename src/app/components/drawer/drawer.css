@@ -1,0 +1,8 @@
+.drawer-container {
+  width: auto;
+  /* The background property is added to clearly distinguish the borders between drawer and main
+     content */
+  background: #eee;
+  display: flex;
+  height: 90vh;
+}
