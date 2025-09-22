@@ -1,0 +1,9 @@
+.task-placeholder {
+  margin-top: var(--padding-default);
+  border: 2px dotted #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: calc(2 * var(--padding-default));
+  padding-bottom: calc(2 * var(--padding-default));
+}

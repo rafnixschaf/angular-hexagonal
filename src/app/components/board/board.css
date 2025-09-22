@@ -1,0 +1,38 @@
+.board-container-inner {
+  display: flex;
+  padding-left: calc(2 * var(--padding-default));
+  padding-right: calc(2 * var(--padding-default));
+  padding-top: calc(2 * var(--padding-default));
+  gap: calc(2 * var(--padding-default));
+}
+
+.todo-row {
+  width: 33%;
+}
+
+.todo-inner {
+  background: white;
+  padding: var(--padding-default);
+  gap: var(--padding-default);
+  display: flex;
+  flex-direction: column;
+}
+
+.todo-header {
+  padding-top: var(--padding-default);
+  padding-bottom: var(--padding-default);
+}
+
+[cdkDrag] {
+  cursor: grab;
+}
+
+@media screen and (max-width: 1200px) {
+  .todo-row {
+    width: 100%;
+  }
+
+  .board-container-inner {
+    flex-direction: column;
+  }
+}

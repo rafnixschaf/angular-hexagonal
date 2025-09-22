@@ -4,7 +4,7 @@ import {MatDrawer, MatDrawerContainer, MatDrawerContent, MatSidenavModule} from 
 @Component({
   selector: 'app-drawer',
   imports: [
-    MatSidenavModule
+    MatSidenavModule,
   ],
   templateUrl: './drawer.html',
   styleUrl: './drawer.css'

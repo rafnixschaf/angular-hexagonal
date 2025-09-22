@@ -20,13 +20,18 @@ export class TodoAdapterService implements IManageTodos {
 
   getTodos(): Observable<Todo[]> {
     const fakeTodos: Todo[] = [
-      {id: 1, name: 'Milch kaufen'},
-      {id: 2, name: 'Angular üben'},
-      {id: 3, name: 'Fake-Todo zum Testen'}
+      {
+        id: 1,
+        name: 'Ermöglicht registrierten Nutzern das Bearbeiten ihres Namens, Profilbilds und Passworts über das Benutzerprofil. '
+      },
+      {id: 2, name: 'Beim Login ohne Internetverbindung wird keine klare Fehlermeldung angezeigt.'},
+      {id: 3, name: 'Automatisierung des Deployments in die Staging-Umgebung'}
     ];
+
     return of(fakeTodos);
     // return this.http.get<Todo[]>(this.baseUrl).pipe(catchError(this.handleError()))
   }
+
 
   createTodo(name: string): Observable<void> {
     return this.http.post<Todo>(this.baseUrl, name, this.httpOptions).pipe(map(() => {

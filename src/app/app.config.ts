@@ -2,16 +2,22 @@ import {ApplicationConfig, provideBrowserGlobalErrorListeners, provideZonelessCh
 import {provideRouter} from '@angular/router';
 
 import {routes} from './app.routes';
-import TodosDisplayer from './domain/todos-displayer';
-import {TodoAdapterService} from './adapters/todo-adapter-service';
-import {HttpClient} from '@angular/common/http';
+import {provideAnimationsAsync} from '@angular/platform-browser/animations/async';
+import {providePrimeNG} from 'primeng/config';
+import Aura from '@primeuix/themes/aura';
+import Material from '@primeuix/themes/material';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-   
+
     provideRouter(routes),
     // domain classes
+
+    provideAnimationsAsync(),
+    providePrimeNG({
+      theme: {preset: Aura, options: {darkModeSelector: '.p-dark'}},
+    }),
 
   ]
 };

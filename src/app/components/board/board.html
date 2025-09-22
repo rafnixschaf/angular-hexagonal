@@ -1,0 +1,35 @@
+<div class="board-container">
+
+
+  <div class="board-container-inner">
+
+    @for (board of boardsDisplayer.boards; track board.id) {
+      <div class="todo-row">
+        <div class="todo-inner">
+          <div class="todo-header">
+            <h4 class="text-lg">{{ board.name }}</h4>
+          </div>
+
+          <div cdkDropList
+               [cdkDropListData]="board.tasks"
+               [cdkDropListConnectedTo]="connectedDropLists"
+               [id]="'list-' + board.id"
+               (cdkDropListDropped)="drop($event, board.id)"
+               class="dropzone">
+            @for (task of board.tasks; track task) {
+              <div cdkDrag>
+                <app-todos cdkDropList name="{{task.description}}"></app-todos>
+              </div>
+            }
+
+            <app-task-placeholder></app-task-placeholder>
+         
+          </div>
+        </div>
+      </div>
+    }
+
+  </div>
+
+
+</div>
